@@ -15,17 +15,16 @@ AC_CONFIG_HEADERS([config.h])
 AM_INIT_AUTOMAKE([subdir-objects dist-xz no-dist-gzip])
 AM_MAINTAINER_MODE
 
-AC_PROG_LIBTOOL
+LT_INIT
 AC_PROG_INSTALL
 
 AC_PROG_CC
 AC_PROG_CXX
-AC_PROG_CC_C99
 
 AC_MSG_CHECKING(whether compiler understands -Wall)
 old_CFLAGS="$CFLAGS"
 CFLAGS="$CFLAGS -Wall -Wmissing-declarations -Wmissing-prototypes"
-AC_TRY_COMPILE([],[],
+AC_COMPILE_IFELSE([],[],
   AC_MSG_RESULT(yes),
   AC_MSG_RESULT(no)
   CFLAGS="$old_CFLAGS")
